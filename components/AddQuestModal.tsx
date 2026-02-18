@@ -9,6 +9,7 @@ import {
   StyleSheet,
   useColorScheme,
   Pressable,
+  Platform,
 } from 'react-native';
 import { colors } from '@/styles/commonStyles';
 
@@ -101,8 +102,17 @@ const styles = StyleSheet.create({
     maxWidth: 500,
     borderRadius: 16,
     padding: 24,
-    boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.15)',
-    elevation: 5,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.15,
+        shadowRadius: 12,
+      },
+      android: {
+        elevation: 5,
+      },
+    }),
   },
   title: {
     fontSize: 22,

@@ -41,8 +41,9 @@ export default function HomeScreen() {
   const percentText = `${progressPercent}%`;
 
   if (loading) {
+    const loadingBgColor = isDark ? colors.backgroundDark : colors.background;
     return (
-      <View style={[styles.loadingContainer, { backgroundColor: bgColor }]}>
+      <View style={[styles.loadingContainer, { backgroundColor: loadingBgColor }]}>
         <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
@@ -58,7 +59,7 @@ export default function HomeScreen() {
           Break the Monotony
         </Text>
         <Text style={[styles.quote, { color: colors.primary }]}>
-          "You're bored because you're not doing side quests."
+          &quot;You&apos;re bored because you&apos;re not doing side quests.&quot;
         </Text>
       </View>
 
@@ -199,7 +200,16 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     justifyContent: 'center',
     alignItems: 'center',
-    boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.15)',
-    elevation: 5,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.15,
+        shadowRadius: 12,
+      },
+      android: {
+        elevation: 5,
+      },
+    }),
   },
 });

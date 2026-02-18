@@ -9,6 +9,7 @@ import {
   TextInput,
   Modal,
   Pressable,
+  Platform,
 } from 'react-native';
 import { IconSymbol } from '@/components/IconSymbol';
 import { colors } from '@/styles/commonStyles';
@@ -71,6 +72,7 @@ export function QuestItem({ quest, index, onToggle, onUpdate, onDelete }: QuestI
           >
             {quest.completed && (
               <IconSymbol
+                ios_icon_name="checkmark"
                 android_material_icon_name="check"
                 size={18}
                 color={colors.success}
@@ -131,6 +133,7 @@ export function QuestItem({ quest, index, onToggle, onUpdate, onDelete }: QuestI
               style={styles.actionButton}
             >
               <IconSymbol
+                ios_icon_name="pencil"
                 android_material_icon_name="edit"
                 size={20}
                 color={colors.primary}
@@ -144,6 +147,7 @@ export function QuestItem({ quest, index, onToggle, onUpdate, onDelete }: QuestI
               style={styles.actionButton}
             >
               <IconSymbol
+                ios_icon_name="trash"
                 android_material_icon_name="delete"
                 size={20}
                 color={colors.textSecondary}
@@ -197,8 +201,17 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     marginBottom: 12,
-    boxShadow: '0px 1px 3px rgba(0, 0, 0, 0.1)',
-    elevation: 1,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.1,
+        shadowRadius: 3,
+      },
+      android: {
+        elevation: 1,
+      },
+    }),
   },
   leftSection: {
     flexDirection: 'row',
@@ -274,8 +287,17 @@ const styles = StyleSheet.create({
     maxWidth: 400,
     borderRadius: 16,
     padding: 24,
-    boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.15)',
-    elevation: 5,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.15,
+        shadowRadius: 12,
+      },
+      android: {
+        elevation: 5,
+      },
+    }),
   },
   modalTitle: {
     fontSize: 20,

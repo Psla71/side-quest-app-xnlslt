@@ -1,7 +1,7 @@
 
 import { Quest } from '@/types/Quest';
 
-export const INITIAL_QUESTS: Omit<Quest, 'id' | 'createdAt'>[] = [
+export const INITIAL_QUESTS: Array<Omit<Quest, 'id' | 'createdAt'>> = [
   { title: 'Wake up before sunrise and go for a walk without headphones', completed: false },
   { title: 'Take yourself out for a coffee alone (no phone)', completed: false },
   { title: 'Learn 10 constellations and find them in the night sky', completed: false },
