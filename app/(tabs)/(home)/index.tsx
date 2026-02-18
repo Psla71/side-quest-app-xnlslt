@@ -110,6 +110,7 @@ export default function HomeScreen() {
         activeOpacity={0.8}
       >
         <IconSymbol
+          ios_icon_name="plus"
           android_material_icon_name="add"
           size={28}
           color="#fff"
