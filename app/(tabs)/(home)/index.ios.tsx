@@ -9,8 +9,6 @@ import {
   useColorScheme,
   ActivityIndicator,
   Platform,
-  Image,
-  ImageSourcePropType,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { IconSymbol } from '@/components/IconSymbol';
@@ -18,13 +16,6 @@ import { colors } from '@/styles/commonStyles';
 import { useQuests } from '@/hooks/useQuests';
 import { QuestItem } from '@/components/QuestItem';
 import { AddQuestModal } from '@/components/AddQuestModal';
-
-// Helper to resolve image sources (handles both local require() and remote URLs)
-function resolveImageSource(source: string | number | ImageSourcePropType | undefined): ImageSourcePropType {
-  if (!source) return { uri: '' };
-  if (typeof source === 'string') return { uri: source };
-  return source as ImageSourcePropType;
-}
 
 export default function HomeScreen() {
   const colorScheme = useColorScheme();
@@ -62,11 +53,14 @@ export default function HomeScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: bgColor }]} edges={['top']}>
       <View style={styles.header}>
         <View style={styles.headerTop}>
-          <Image
-            source={resolveImageSource(require('@/assets/images/final_quest_240x240.png'))}
-            style={styles.questImage}
-            resizeMode="contain"
-          />
+          <View style={styles.heartContainer}>
+            <IconSymbol
+              ios_icon_name="heart.fill"
+              android_material_icon_name="favorite"
+              size={48}
+              color="#9333ea"
+            />
+          </View>
           <View style={styles.headerTextContainer}>
             <Text style={[styles.title, { color: textColor }]}>
               Side Quests
@@ -163,9 +157,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 8,
   },
-  questImage: {
+  heartContainer: {
     width: 60,
     height: 60,
+    justifyContent: 'center',
+    alignItems: 'center',
     marginRight: 12,
   },
   headerTextContainer: {
