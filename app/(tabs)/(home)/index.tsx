@@ -9,6 +9,8 @@ import {
   useColorScheme,
   ActivityIndicator,
   Platform,
+  Image,
+  ImageSourcePropType,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { IconSymbol } from '@/components/IconSymbol';
@@ -16,6 +18,13 @@ import { colors } from '@/styles/commonStyles';
 import { useQuests } from '@/hooks/useQuests';
 import { QuestItem } from '@/components/QuestItem';
 import { AddQuestModal } from '@/components/AddQuestModal';
+
+// Helper to resolve image sources (handles both local require() and remote URLs)
+function resolveImageSource(source: string | number | ImageSourcePropType | undefined): ImageSourcePropType {
+  if (!source) return { uri: '' };
+  if (typeof source === 'string') return { uri: source };
+  return source as ImageSourcePropType;
+}
 
 export default function HomeScreen() {
   const colorScheme = useColorScheme();
@@ -52,12 +61,21 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: bgColor }]} edges={['top']}>
       <View style={styles.header}>
-        <Text style={[styles.title, { color: textColor }]}>
-          Side Quests
-        </Text>
-        <Text style={[styles.subtitle, { color: secondaryTextColor }]}>
-          Break the Monotony
-        </Text>
+        <View style={styles.headerTop}>
+          <Image
+            source={resolveImageSource(require('@/assets/images/final_quest_240x240.png'))}
+            style={styles.questImage}
+            resizeMode="contain"
+          />
+          <View style={styles.headerTextContainer}>
+            <Text style={[styles.title, { color: textColor }]}>
+              Side Quests
+            </Text>
+            <Text style={[styles.subtitle, { color: secondaryTextColor }]}>
+              Break the Monotony
+            </Text>
+          </View>
+        </View>
         <Text style={[styles.quote, { color: colors.primary }]}>
           &quot;You&apos;re bored because you&apos;re not doing side quests.&quot;
         </Text>
@@ -140,6 +158,19 @@ const styles = StyleSheet.create({
     paddingTop: Platform.OS === 'android' ? 20 : 8,
     paddingBottom: 16,
   },
+  headerTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  questImage: {
+    width: 60,
+    height: 60,
+    marginRight: 12,
+  },
+  headerTextContainer: {
+    flex: 1,
+  },
   title: {
     fontSize: 32,
     fontWeight: '800',
@@ -148,7 +179,6 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 18,
     fontWeight: '600',
-    marginBottom: 8,
   },
   quote: {
     fontSize: 14,
